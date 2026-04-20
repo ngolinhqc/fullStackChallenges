@@ -13,7 +13,7 @@ let createChallenge : CreateChallenge;
 let dataTestValid = positiveData[0].data;
 let dataTestInvalid = negativeData[0].data;
 
-let navigate : Navbar;
+let navbar : Navbar;
 let challengeList : ChallengeList;
 
 test.beforeEach(async ({ page }) => {
@@ -21,8 +21,9 @@ test.beforeEach(async ({ page }) => {
     await basePage.navigateToLoginPage(process.env.URL!);
     loginPage = new LoginPage(page);
     await loginPage.login(loginData.email!, loginData.password!);
-    navigate = new Navbar(page);
-    navigate.navigateToCreateChallenge();
+    navbar = new Navbar(page);
+    navbar.navigateToCreateChallenge();
+    expect(await navbar.createChallengeLocator.textContent()).toContain("Create A Challenge");
     createChallenge = new CreateChallenge(page);
     challengeList = new ChallengeList(page);
 });
@@ -36,5 +37,6 @@ test("Create Challenge with valid data", async () => {
 test("Create Challenge with invalid flag", async () => {
     await createChallenge.createChallenge(dataTestInvalid);
     const invalidMsg = await createChallenge.invalidMsgLocator.textContent();
+    console.log("Invalid message:", invalidMsg);
     expect(invalidMsg).toBe("Flag must be in the form CTFlearn{}");
 });

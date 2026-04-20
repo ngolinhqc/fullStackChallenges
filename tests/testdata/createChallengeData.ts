@@ -16,7 +16,7 @@ export const negativeData = [
     {
         name: 'Invalid flag',
         data: {
-            title: `Test Challenge ${Date.now()}`,
+            title: "Test Challenge Invalid Flag",
             flag: "12345678910",
             description: "This is a test challenge.",
             category: "Binary",

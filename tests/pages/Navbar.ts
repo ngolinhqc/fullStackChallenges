@@ -12,7 +12,6 @@ export class Navbar{
     async navigateToCreateChallenge(){
         await this.page.locator(".dropdown-toggle").click();
         await this.page.getByRole("link", { name: "Create Challenge" }).click();
-        await expect(this.createChallengeLocator).toHaveText("Create A Challenge");
     }
 
     async navigateToMyChallenges(){
