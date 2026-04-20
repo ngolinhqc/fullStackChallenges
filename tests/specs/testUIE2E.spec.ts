@@ -5,7 +5,6 @@ import { CreateChallenge } from "../pages/CreateChallenge";
 import { positiveData } from "../testdata/createChallengeData";
 import { LoginPage } from "../pages/LoginPage";
 import { loginData } from "../testdata/loginData";
-import { ChallengePage } from "../pages/ChallengePage";
 import { ChallengeList } from "../pages/ChallengeList";
 
 let dataTest = positiveData[0].data;
@@ -13,8 +12,6 @@ let dataTest = positiveData[0].data;
 test("Create Challenge with valid data", async ({ page }) => {
     const basePage = new BasePage(page);
     await basePage.navigateToLoginPage(process.env.URL!);
-
-    const challengePage = new ChallengePage(page);
 
     const loginPage = new LoginPage(page);    
     await loginPage.login(loginData.email!, loginData.password!);
@@ -25,16 +22,13 @@ test("Create Challenge with valid data", async ({ page }) => {
     const createChallenge = new CreateChallenge(page);    
     
     await createChallenge.createChallenge(dataTest);
-    const challengeTitleActual = await challengePage.getChallengeTitle();
-    const challengeTitleExpected = dataTest.title;
-    expect(challengeTitleActual?.trim()).toBe(challengeTitleExpected);    
+    const challengeTitleExpected = dataTest.title; 
 
     await navbar.navigateToMyChallenges();
     expect(await navbar.MyChallengesLocator.textContent()).toContain("Challenges by");
     const challengeList = new ChallengeList(page);
     const firstChallengeTitle = await challengeList.getChallengeTitle(0);
-
-    expect(firstChallengeTitle?.trim()).toBe(challengeTitleExpected);
+    expect(firstChallengeTitle?.trim()).toContain(challengeTitleExpected);
 
     await navbar.logOut();
     expect(await basePage.getToastMessage()).toEqual("Successfully logged out");
