@@ -12,7 +12,7 @@ let dataTest = positiveData[0].data;
 
 test("Create Challenge with valid data", async ({ page }) => {
     const basePage = new BasePage(page);
-    await basePage.navigateToPage(process.env.URL!);
+    await basePage.navigateToLoginPage(process.env.URL!);
 
     const challengePage = new ChallengePage(page);
 

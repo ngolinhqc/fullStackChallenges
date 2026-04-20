@@ -6,7 +6,7 @@ export class BasePage{
         this.page = page;
         this.alertLocator = this.page.locator("strong[class='mr-auto']");
     }
-    async navigateToPage(url: string){
+    async navigateToLoginPage(url: string){
         await this.page.goto(url); 
         await this.page.getByRole("link", { name: "Login" }).click();
     }

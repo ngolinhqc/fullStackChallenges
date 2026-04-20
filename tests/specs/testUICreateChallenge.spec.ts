@@ -18,7 +18,7 @@ let challengeList : ChallengeList;
 
 test.beforeEach(async ({ page }) => {
     basePage = new BasePage(page);
-    await basePage.navigateToPage(process.env.URL!);
+    await basePage.navigateToLoginPage(process.env.URL!);
     loginPage = new LoginPage(page);
     await loginPage.login(loginData.email!, loginData.password!);
     navigate = new Navbar(page);

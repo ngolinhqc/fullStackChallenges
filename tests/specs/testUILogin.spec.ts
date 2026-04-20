@@ -7,7 +7,7 @@ let loginPage : LoginPage;
 let basePage : BasePage;
 test.beforeEach(async ({ page }) => {
     basePage = new BasePage(page);
-    await basePage.navigateToPage(process.env.URL!);
+    await basePage.navigateToLoginPage(process.env.URL!);
     loginPage = new LoginPage(page);
 });
 
